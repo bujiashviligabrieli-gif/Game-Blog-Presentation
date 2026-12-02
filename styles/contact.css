@@ -1,11 +1,21 @@
 
 
-body{
-    
-     margin: 0;
-    overflow-x: hidden;
+body {
+    background-color: rgb(13, 7, 67);
+    margin: 0;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
+    animation: pageFadeIn 1s ease-out forwards;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 body a{
     text-decoration: none;

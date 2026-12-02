@@ -2,8 +2,17 @@ body {
     background-color: rgb(13, 7, 67);
     margin: 0;
     overflow-x: hidden;
+    animation: pageFadeIn 1s ease-out forwards;
 }
 
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
 body a {
     text-decoration: none;
 }
@@ -57,6 +66,7 @@ body a {
     justify-content: center;
     align-items: center;
     color: aqua;
+    animation: softFadeDown 0.65s ease-out both;
 }
 
 .link-search-row {
@@ -66,6 +76,7 @@ body a {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
+    animation: softFadeDown 0.75s ease-out 0.1s both;
 }
 
 .links {
@@ -78,61 +89,86 @@ body a {
 
 .links a {
     color: aqua;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1.5px;
+    background-color: #ffffff;
+    transition: width 0.28s ease;
 }
 
 .links a:hover, .links a.active {
     color: white;
-    text-decoration: underline;
-    transition: 0.3s;
 }
 
- .search-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 50%;
-  width: 30%;
-  border-bottom: 1.5px solid #0099ff; 
+.links a:hover::after, .links a.active::after {
+    width: 100%;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50%;
+    width: 30%;
+    border-bottom: 1.5px solid #0099ff;
+    transition: border-color 0.25s ease;
+}
+
+.search-bar:focus-within {
+    border-bottom-color: aqua;
 }
 
 .search-bar input,
 .search-bar textarea {
-  width: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: #0099ff;
-  caret-color: #0099ff;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 20px;
-  font-weight: 300;
-  resize: none;
-  overflow: hidden;
-  line-height: 1.4;
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #0099ff;
+    caret-color: #0099ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    resize: none;
+    overflow: hidden;
+    line-height: 1.4;
+    transition: color 0.25s ease;
+}
+
+.search-bar input:focus,
+.search-bar textarea:focus {
+    color: #ffffff;
 }
 
 .search-bar input::placeholder,
 .search-bar textarea::placeholder {
-  color: #0099ff;
-  opacity: 1;
+    color: #0099ff;
+    opacity: 1;
 }
 
-
-
 .search-bar button {
-  background: transparent;
-  border: none;
-  color: #0099ff;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 0 12px;
-  transition: opacity 0.2s ease;
+    background: transparent;
+    border: none;
+    color: #0099ff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 0 12px;
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .search-bar button:hover {
-  opacity: 0.75;
+    color: aqua;
+    transform: scale(1.08);
 }
 
 .issue-box-link {
@@ -141,24 +177,65 @@ body a {
     color: inherit;
 }
 
+
 .issue-box {
+    position: relative;
     width: 100%;
     height: 330px;
     display: flex;
     flex-direction: row;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     margin-bottom: 40px;
     background-color: rgba(2, 8, 38, 0.4);
-    transition: border-color 0.3s ease;
+    overflow: hidden;
+    z-index: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
+}
+
+.issue-box::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 270deg,
+        rgb(0, 153, 255) 310deg,
+        aqua 340deg,
+        transparent 360deg
+    );
+    animation: boxOrbit 4s linear infinite;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.issue-box::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background-color: rgb(9, 11, 48);
+    z-index: -1;
+    pointer-events: none;
 }
 
 .issue-box:hover {
-    border-color: aqua;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(42, 161, 201, 0.22);
+}
+
+@keyframes boxOrbit {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .issue-box-photo {
     width: 50%;
     height: 100%;
+    overflow: hidden;
 }
 
 .issue-box-photo img {
@@ -166,6 +243,11 @@ body a {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.issue-box:hover .issue-box-photo img {
+    transform: scale(1.04);
 }
 
 .issue-box-about {
@@ -220,6 +302,12 @@ body a {
     width: 20px;
     height: 20px;
     opacity: 0.8;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.share-icon:hover svg {
+    opacity: 1;
+    transform: scale(1.12);
 }
 
 .title {
@@ -227,6 +315,11 @@ body a {
     font-size: 26px;
     color: white;
     line-height: 1.2;
+    transition: color 0.25s ease;
+}
+
+.issue-box:hover .title {
+    color: aqua;
 }
 
 .description {
@@ -258,55 +351,69 @@ body a {
     align-items: center;
 }
 
-
 .heart-container {
-  --heart-color: rgb(248, 0, 0);
-  position: relative;
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
+    --heart-color: rgb(248, 0, 0);
+    position: relative;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.heart-container:hover {
+    transform: scale(1.1);
 }
 
 .heart-container .checkbox {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  z-index: 20;
-  cursor: pointer;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 20;
+    cursor: pointer;
 }
 
 .heart-container .svg-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .heart-container .svg-outline,
 .heart-container .svg-filled {
-  fill: var(--heart-color);
-  position: absolute;
-  width: 20px;
-  height: 20px;
+    fill: var(--heart-color);
+    position: absolute;
+    width: 20px;
+    height: 20px;
 }
 
 .heart-container .svg-filled {
-  display: none;
-  animation: keyframes-svg-filled 0.4s ease;
+    display: none;
+    animation: keyframes-svg-filled 0.35s ease;
 }
 
 .heart-container .checkbox:checked ~ .svg-container .svg-filled {
-  display: block;
+    display: block;
+}
+
+@keyframes softFadeDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes keyframes-svg-filled {
-  0% { transform: scale(0); }
-  50% { transform: scale(1.3); }
-  100% { transform: scale(1); }
+    0% { transform: scale(0); }
+    50% { transform: scale(1.22); }
+    100% { transform: scale(1); }
 }
-
 
 .footer-container {
     display: flex;
@@ -326,6 +433,11 @@ body a {
     font-size: 14px;
     text-decoration: none;
     text-align: center;
+    transition: color 0.25s ease;
+}
+
+.footer-email a:hover, .footer-copy a:hover {
+    color: aqua;
 }
 
 .footer-socials {
@@ -337,17 +449,18 @@ body a {
 .footer-socials a {
     color: #ffffff;
     font-size: 16px;
-    transition: color 0.3s ease;
+    transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .footer-socials a:hover {
     color: aqua;
+    transform: translateY(-2px);
 }
 
-.svg{
+.svg {
     display: none;
 }
-.svg svg path{
+.svg svg path {
     fill: white !important;
 }
 .txt-hd {
@@ -371,11 +484,12 @@ body a {
 .txt-hd a {
     text-decoration: none;
 }
-   @media screen and (max-width: 936px) {
+
+@media screen and (max-width: 936px) {
     .header-iframe {
         display: none !important;
     }
-      .svg{
+    .svg {
         display: block;
         height: 100px;
         width: 184px;
@@ -385,11 +499,11 @@ body a {
         align-items: center;
         gap: 3px;
         margin-left: 10px;
-      }
-      .svg svg{
+    }
+    .svg svg {
         height: 100%;
         width: 100%;
-      }
+    }
       
     .burger-btn {
         display: flex;
@@ -462,7 +576,7 @@ body a {
         color: #ffffff;
         text-decoration: none;
         letter-spacing: 0.5px;
-        transition: color 0.3s ease;
+        transition: color 0.25s ease, transform 0.25s ease;
     }
 
     .mobile-nav-list a.active-link,
@@ -479,14 +593,14 @@ body a {
     .mobile-socials a {
         color: #ffffff;
         font-size: 18px;
-        transition: color 0.3s ease;
+        transition: color 0.25s ease, transform 0.25s ease;
     }
 
     .mobile-socials a:hover {
         color: rgb(0, 172, 235);
+        transform: translateY(-2px);
     }
 
-  
     .Upd-Main {
         margin-top: 70px;
     }
@@ -511,7 +625,6 @@ body a {
         padding: 0;
     }
 
-    
     .issue-box {
         flex-direction: column;
         height: auto;
@@ -519,7 +632,6 @@ body a {
 
     .issue-box-photo {
         width: 100%;
-        
     }
 
     .issue-box-about {
@@ -537,7 +649,7 @@ body a {
     .title {
         font-size: 22px;
     }
-    .links{
+    .links {
         gap: 20px;
     }
 }
