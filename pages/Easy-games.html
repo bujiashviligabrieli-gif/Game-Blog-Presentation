@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/reset.css">
+    <link rel="stylesheet" href="../styles/Easy-games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Easy Games To Play</title>
+</head>
+<body>
+    <iframe class="header-iframe" src="../pages/header.html" frameborder="0" scrolling="no"></iframe>
+    <div class="container">
+
+        <div class="burger-btn" id="burgerBtn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <div class="mobile-menu-overlay" id="mobileMenu">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="active-link">Home</a></li>
+                <li><a href="./updates.html">Updates</a></li>
+                <li><a href="./roster.html">Roster</a></li>
+                <li><a href="./Gaming.html">Game On</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+                <li><a href="./Easy-games.html">Easy Games To Play</a></li>
+            </ul>
+            <div class="mobile-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="Explore">
+            <div class="Exp-hd">
+                <div class="Exp-Title">
+                    <p>Explore Juja's <br> Games</p>
+                </div>
+                <div class="Exp-photos">
+                    <div class="Exp-photo-1">
+                        <img src="../images/Portrait (2).avif" alt="spaceship">
+                    </div>
+                    <div class="Exp-photo-2">
+                        <img src="../images/Portrait.avif" alt="astrounant">
+                    </div>
+                </div>
+                <div class="link-to-roster-hd">
+                    <div class="txt-roster"><p>Find More About Us</p></div>
+                    <div class="link-to-roster">
+                        <a href="./roster.html" target="_top">
+                            <div class="link-to-roster-a-txt"><p>Our Crew</p></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="Exp-video">
+                <video src="../videos/file-cars.mp4" autoplay loop muted playsinline></video>
+            </div>
+        </div>
+
+        <div class="easy-cards-section">
+            <div class="easy-cards-header">
+                <h2>Quick Picks</h2>
+                <p>Fast, casual sessions for anytime play</p>
+            </div>
+
+            <div class="easy-cards-wrap">
+                <div class="mood-pills-wrap">
+                <div class="mood-pill">Low Stress</div>
+                <div class="mood-pill">5–10 Min</div>
+                <div class="mood-pill">Co-op Ready</div>
+                <div class="mood-pill">No Sweat</div>
+            </div>
+                <div class="game-card">
+                    <span class="card-tag">01 / EASY</span>
+                    <h3>Neon Drift</h3>
+                    <p>Smooth tracks, forgiving corners, and instant restarts when you want pure speed without stress.</p>
+                    <a href="./Gaming.html" class="card-btn">Play Now</a>
+                </div>
+
+                <div class="game-card">
+                    <span class="card-tag">02 / CO-OP</span>
+                    <h3>Orbit Crew</h3>
+                    <p>Jump in with friends for quick rounds, simple controls, and chaotic fun in zero gravity.</p>
+                    <a href="./roster.html" class="card-btn">See Crew</a>
+                </div>
+
+                <div class="game-card">
+                    <span class="card-tag">03 / ARCADE</span>
+                    <h3>Pulse Arena</h3>
+                    <p>Short matches, clean mechanics, and fast action built for warming up or winding down.</p>
+                    <a href="./updates.html" class="card-btn">Updates</a>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+        <iframe src="./footer.html" frameborder="0" scrolling='no' class="footer-iframe"></iframe>
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuLinks = document.querySelectorAll('.mobile-nav-list a');
+
+        burgerBtn.addEventListener('click', () => {
+            burgerBtn.classList.toggle('open');
+            mobileMenu.classList.toggle('active');
+        });
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                burgerBtn.classList.remove('open');
+                mobileMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

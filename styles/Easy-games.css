@@ -1,0 +1,707 @@
+body {
+    background-color: rgb(13, 7, 67);
+    margin: 0;
+    overflow-x: hidden;
+    animation: pageFadeIn 1s ease-out forwards;
+}
+
+body a {
+    text-decoration: none;
+}
+
+@font-face {
+    font-family: Oswald;
+    src: url(../fonts/owswald/static/Oswald-Medium.ttf);
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url(../fonts/Montserrat/static/Montserrat-Medium.ttf);
+}
+
+@font-face {
+    font-family: OswaldLight;
+    src: url(../fonts/owswald/static/Oswald-Light.ttf);
+}
+
+@font-face {
+    font-family: MontserratLight;
+    src: url(../fonts/Montserrat/static/Montserrat-Light.ttf);
+}
+
+.header-iframe {
+    position: relative;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 200px;
+    z-index: 10;
+    display: block;
+    border: none;
+    background-color: rgb(13, 7, 67);
+}
+
+.burger-btn,
+.mobile-menu-overlay {
+    display: none;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.Explore {
+    background-color: rgb(20, 20, 95);
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.Exp-hd {
+    position: relative;
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    border-right: 1px solid rgb(102, 100, 100);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.Exp-hd::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    right: -1px;
+    width: 2px;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, aqua, rgb(0, 153, 255), transparent);
+    animation: expBorderBeam 2s linear infinite;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.Exp-Title {
+    font-family: 'Oswald', sans-serif;
+    width: 100%;
+    min-height: 180px;
+    font-size: 65px;
+    line-height: 1.1;
+    text-align: center;
+    padding: 20px 15px 10px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Exp-Title p {
+    margin: 0;
+    color: rgb(48, 163, 192);
+    animation: slideUpFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards,
+               neonPulse 2s ease-in-out 0.8s infinite alternate;
+}
+
+.Exp-photos {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgb(102, 100, 100);
+}
+
+.Exp-photos::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 25%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, aqua, rgb(0, 153, 255), transparent);
+    animation: expBottomBeam 2s linear infinite;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.Exp-photo-1 {
+    height: 300px;
+    width: 34%;
+    min-width: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: floatUpDown 3s ease-in-out infinite;
+}
+
+.Exp-photo-1 img {
+    border-radius: 15px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.Exp-photo-1 img:hover {
+    cursor: pointer;
+    filter: brightness(0.82);
+    transform: scale(1.03);
+}
+
+.Exp-photo-2 {
+    height: 300px;
+    width: 34%;
+    min-width: 150px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: floatUpDown-2 3s ease-in-out infinite;
+}
+
+.Exp-photo-2 img {
+    border-radius: 15px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.Exp-photo-2 img:hover {
+    cursor: pointer;
+    filter: brightness(0.82);
+    transform: scale(1.03);
+}
+
+.link-to-roster-hd {
+    width: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    background-color: transparent;
+    text-align: center;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+.txt-roster p {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    color: rgb(82, 202, 223);
+    margin: 0;
+    animation: neonPulse 2s ease-in-out 0.8s infinite alternate;
+}
+
+.link-to-roster {
+    width: 140px;
+    height: 45px;
+    border: 3px solid rgb(82, 202, 223);
+    border-radius: 25px;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.link-to-roster a,
+.link-to-roster-a-txt {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.link-to-roster p {
+    color: rgb(82, 202, 223);
+    font-family: 'OswaldLight', sans-serif;
+    font-size: 18px;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.link-to-roster:hover {
+    background-color: rgb(82, 202, 223);
+    box-shadow: 0 0 18px rgba(82, 202, 223, 0.55);
+    transform: translateY(-2px);
+}
+
+.link-to-roster:hover .link-to-roster-a-txt p {
+    color: white;
+}
+
+.Exp-video {
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.Exp-video video {
+    border-radius: 40px;
+    width: 90%;
+    max-width: 680px;
+    height: auto;
+    display: block;
+    animation: floatUpDown 3s ease-in-out infinite;
+    transition: filter 0.5s ease;
+}
+
+.Exp-video video:hover {
+    cursor: pointer;
+    filter: brightness(0.65);
+}
+
+.easy-cards-section {
+    width: 100%;
+    background-color: rgb(16, 14, 82);
+    border-top: 1px solid rgb(102, 100, 100);
+    padding: 60px 40px 80px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.easy-cards-header {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.easy-cards-header h2 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 46px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.easy-cards-header p {
+    margin: 0;
+    font-family: 'MontserratLight', sans-serif;
+    font-size: 16px;
+    color: rgb(82, 202, 223);
+}
+
+.easy-cards-wrap {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.game-card {
+    flex: 1 1 280px;
+    max-width: 380px;
+    background-image: linear-gradient(rgba(10, 12, 48, 0.65), rgba(10, 12, 48, 0.65)), url(../images/ngc-1672-a6d9028-e1684915099785.webp);
+     background-size: cover;
+     background-position: center;
+    border: 1px solid rgba(82, 202, 223, 0.35);
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(82, 202, 223);
+    box-shadow: 0 12px 28px rgba(0, 172, 235, 0.22);
+}
+
+.card-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: rgb(82, 202, 223);
+}
+
+.game-card h3 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    color: white;
+}
+
+.game-card p {
+    margin: 0;
+    font-family: 'MontserratLight', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+    flex: 1;
+}
+
+.card-btn {
+    align-self: flex-start;
+    padding: 10px 22px;
+    border: 2px solid rgb(82, 202, 223);
+    border-radius: 25px;
+    font-family: 'OswaldLight', sans-serif;
+    font-size: 15px;
+    color: rgb(82, 202, 223);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card-btn:hover {
+    background-color: rgb(82, 202, 223);
+    color: rgb(13, 7, 67);
+}
+
+.mood-pills-wrap {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.mood-pill {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background-color: rgba(20, 20, 95, 0.75);
+    border: 1px solid rgba(82, 202, 223, 0.45);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: rgb(82, 202, 223);
+    cursor: default;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mood-pill:hover {
+    transform: translateY(-2px);
+    background-color: rgb(82, 202, 223);
+    color: rgb(13, 7, 67);
+    box-shadow: 0 0 14px rgba(82, 202, 223, 0.45);
+}
+
+.footer-iframe {
+    width: 100%;
+    height: 728px;
+    display: block;
+    border: none;
+    background-color: rgb(15, 15, 73);
+}
+
+@keyframes expBorderBeam {
+    0% {
+        top: -35%;
+    }
+    100% {
+        top: 100%;
+    }
+}
+
+@keyframes expBottomBeam {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(400%);
+    }
+}
+
+@keyframes floatUpDown {
+    0%, 100% {
+        transform: translateY(24px);
+    }
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes floatUpDown-2 {
+    50% {
+        transform: translateY(36px);
+    }
+    0%, 100% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes neonPulse {
+    0% {
+        text-shadow: 0 0 10px rgba(79, 12, 95, 0.3);
+    }
+    100% {
+        text-shadow: 0 0 25px rgba(55, 153, 210, 0.85), 0 0 45px rgba(0, 172, 235, 0.4);
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .header-iframe {
+        display: none !important;
+    }
+
+    .burger-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        position: fixed;
+        top: 28px;
+        right: 28px;
+        z-index: 1001;
+        cursor: pointer;
+    }
+
+    .burger-btn .bar {
+        width: 100%;
+        height: 3px;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+        border-radius: 2px;
+    }
+
+    .burger-btn.open .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .burger-btn.open .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger-btn.open .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .mobile-menu-overlay {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: #020826;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mobile-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .mobile-nav-list a {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 24px;
+        color: #ffffff;
+        text-decoration: none;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease;
+    }
+
+    .mobile-nav-list a.active-link,
+    .mobile-nav-list a:hover {
+        color: rgb(0, 172, 235);
+    }
+
+    .mobile-socials {
+        margin-top: 50px;
+        display: flex;
+        gap: 25px;
+    }
+
+    .mobile-socials a {
+        color: #ffffff;
+        font-size: 18px;
+        transition: color 0.3s ease;
+    }
+
+    .mobile-socials a:hover {
+        color: rgb(0, 172, 235);
+    }
+
+    .Explore {
+        flex-direction: column;
+        flex-wrap: wrap;
+        min-height: auto;
+        padding-top: 65px;
+    }
+
+    .Exp-hd {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgb(102, 100, 100);
+    }
+
+    .Exp-hd::after {
+        display: none;
+    }
+
+    .Exp-Title {
+        font-size: 52px;
+        min-height: auto;
+        padding: 25px 15px 15px;
+    }
+
+    .Exp-photos {
+        min-height: auto;
+        padding: 35px 20px 55px;
+        gap: 24px;
+    }
+
+    .Exp-photo-1,
+    .Exp-photo-2 {
+        width: 42%;
+        height: 270px;
+        margin-top: 0;
+    }
+
+    .link-to-roster-hd {
+        min-height: 190px;
+        padding: 25px 15px 35px;
+        gap: 20px;
+    }
+
+    .Exp-video {
+        width: 100%;
+        min-height: auto;
+        padding: 45px 20px 65px;
+    }
+
+    .Exp-video video {
+        width: 92%;
+        border-radius: 28px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .Exp-Title {
+        font-size: 40px;
+    }
+
+    .Exp-photos {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 25px 15px 45px;
+    }
+
+    .Exp-photo-1,
+    .Exp-photo-2 {
+        width: 46%;
+        min-width: 135px;
+        height: 220px;
+    }
+
+    .txt-roster p {
+        font-size: 21px;
+    }
+
+    .Exp-video {
+        padding: 30px 12px 50px;
+    }
+
+    .Exp-video video {
+        width: 100%;
+        border-radius: 20px;
+    }
+
+    .easy-cards-section {
+        padding: 45px 18px 60px;
+        gap: 28px;
+    }
+
+    .easy-cards-header h2 {
+        font-size: 34px;
+    }
+
+    .game-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+        padding: 22px 18px;
+    }
+        .mood-pills-wrap {
+        gap: 8px;
+    }
+
+    .mood-pill {
+        padding: 6px 13px;
+        font-size: 12px;
+    }
+}

@@ -88,6 +88,7 @@ body img{
     display: flex;
     flex-direction: row;
 }
+
 .About-Gamers-2{
     width: 100%;
     height: 700px;
@@ -97,11 +98,31 @@ body img{
 .Gamer-photo{
 height: 100%;
 width: 50%;
+overflow: hidden;
 }
-.Gamer-photo img{
+.Gamer-photo img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: zoomInOut 5s ease-in-out infinite alternate;
+    transition: filter 0.5s ease;
 }
+.Gamer-photo img:hover{
+    cursor: pointer;
+    filter: brightness(0.6);
+    transition: 0.5s;
+}
+
+@keyframes zoomInOut {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.1);
+    }
+}
+
 .Gamer-description{
     height: 100%;
     width: 50%;
@@ -136,7 +157,7 @@ line-height: 1.3;
     height: 728px;
     display: block;
     border: none;
-    background-color: rgb(10, 10, 57);
+    background-color: rgb(15, 15, 73);
 }
 
 @media screen and (max-width: 774px) {
